@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+remote_sensing_env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (do not commit large raster data)
+*.tif
+*.jp2
+*.zip
+*.safe
+*.SAFE
+output/
+
+# QGIS project files
+*.qgs
+*.qgz
+*.qpj
+
+# Temporary files
+*.tmp
+*.bak
