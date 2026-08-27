@@ -41,3 +41,6 @@ output/
 # Temporary files
 *.tmp
 *.bak
+
+# Secrets / local env (connection credentials)
+.env

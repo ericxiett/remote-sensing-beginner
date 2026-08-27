@@ -30,7 +30,8 @@ remote-sensing-beginner/
 ├── scripts/
 │   ├── rs_unified_workflow.py         # 统一脚本（推荐，一次跑完两期数据）
 │   ├── local_rasterio_workflow.py     # 分步脚本（逐步骤执行，适合学习）
-│   └── gee_remote_sensing_workflow.py # Google Earth Engine 版本（备选路线）
+│   ├── gee_remote_sensing_workflow.py # Google Earth Engine 版本（备选路线）
+│   └── spark_ray_benchmark/           # 进阶：Spark / Ray 遥感预处理加速验证
 └── docs/
     └── 遥感数据处理全流程实操指南.md      # 完整图文教程（含常见问题解答）
 ```
@@ -157,6 +158,17 @@ python rs_unified_workflow.py
 - NDVI 全零或异常值
 - 分类精度低
 - 两期影像范围不一致
+
+## 进阶：分布式加速验证（Spark / Ray）
+
+当你处理的栅格数据量变大、单机跑不动时，会自然想到 Spark / Ray 这类分布式框架。
+`scripts/spark_ray_benchmark/` 用「合成栅格 + NDVI 计算」的小例子，在真实多核服务器上
+实测两者到底能不能加速、什么时候能加速、加速多少，并附可复现脚本与真实验证结果
+（Ray 64 核 17.63×、Sedona 8 核 12.52×、I/O 轻量负载并行反而 0.7×）。
+
+- 新手先看 `scripts/spark_ray_benchmark/README.md` 的结论与踩坑：并行不是"加速按钮"，
+  要先判断负载是 I/O 受限还是计算受限，且数据必须正确分片。
+- 远程执行辅助脚本（`remote_*.py`）已脱敏，连接参数全部走环境变量，不泄露内网拓扑。
 
 ## License
 

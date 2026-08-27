@@ -1,0 +1,13 @@
+# 远端执行 / 上传 / 探测辅助脚本依赖
+paramiko>=3.0
+
+# 基准脚本依赖（装在远端执行机器上；国内机器建议走镜像加速）
+#   pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
+numpy
+rasterio
+scipy
+pandas
+psutil
+ray==2.58.0
+pyspark==3.5.4
+apache-sedona==1.9.1
